@@ -1,13 +1,24 @@
-exports.handler = async function (event) {
+export const handler = async (event) => {
   const headers = {
+    "Content-Type": "application/json",
     "Access-Control-Allow-Origin": "*",
-    "Access-Control-Allow-Headers": "Content-Type",
-    "Access-Control-Allow-Methods": "GET, OPTIONS",
-    "Content-Type": "application/json"
   };
 
   if (event.httpMethod === "OPTIONS") {
     return { statusCode: 204, headers, body: "" };
+  }
+
+  const q = event.queryStringParameters || {};
+  const wantsNotify = q.notify === "1" || q.test === "1";
+
+  // إرسال Telegram مسموح فقط لمن يملك المفتاح السري
+  const secret = process.env.NOTIFY_SECRET;
+  if (wantsNotify && (!secret || q.key !== secret)) {
+    return {
+      statusCode: 401,
+      headers,
+      body: JSON.stringify({ error: "Unauthorized" }),
+    };
   }
 
   const apiKey = process.env.TWELVEDATA_API_KEY;
@@ -15,35 +26,42 @@ exports.handler = async function (event) {
     return {
       statusCode: 500,
       headers,
-      body: JSON.stringify({ error: "Missing TWELVEDATA_API_KEY environment variable" })
+      body: JSON.stringify({ error: "Missing TWELVEDATA_API_KEY" }),
     };
   }
 
-  const params = event.queryStringParameters || {};
-  const interval = params.interval || "15min";
-  const outputsize = params.outputsize || "100";
-
   try {
-    const [priceRes, timeSeriesRes] = await Promise.all([
-      fetch(`https://api.twelvedata.com/price?symbol=XAU/USD&apikey=${encodeURIComponent(apiKey)}`),
-      fetch(
-        `https://api.twelvedata.com/time_series?symbol=XAU/USD&interval=${encodeURIComponent(interval)}&outputsize=${encodeURIComponent(outputsize)}&apikey=${encodeURIComponent(apiKey)}`
-      )
-    ]);
+    const url = `https://api.twelvedata.com/price?symbol=XAU/USD&apikey=${encodeURIComponent(apiKey)}`;
+    const res = await fetch(url);
+    const data = await res.json();
+    const price = Number(data.price);
 
-    const priceData = await priceRes.json();
-    const timeSeriesData = await timeSeriesRes.json();
-
-    if (priceData.status === "error" || timeSeriesData.status === "error") {
+    if (!Number.isFinite(price) || price <= 0) {
       return {
-        statusCode: 502,
+        statusCode: 503,
         headers,
-        body: JSON.stringify({
-          error: "Twelve Data API error",
-          priceError: priceData.message || null,
-          seriesError: timeSeriesData.message || null
-        })
+        body: JSON.stringify({ error: data.message || "Price unavailable" }),
       };
+    }
+
+    let telegram = "skipped";
+    if (wantsNotify) {
+      const token = process.env.TELEGRAM_BOT_TOKEN;
+      const chatId = process.env.TELEGRAM_CHAT_ID;
+      if (!token || !chatId) {
+        telegram = "not_configured";
+      } else {
+        const tgRes = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            chat_id: chatId,
+            text: `XAU/USD: ${price.toFixed(2)}`,
+          }),
+        });
+        const tgJson = await tgRes.json();
+        telegram = tgJson && tgJson.ok ? "sent" : "failed";
+      }
     }
 
     return {
@@ -51,17 +69,16 @@ exports.handler = async function (event) {
       headers,
       body: JSON.stringify({
         symbol: "XAU/USD",
-        interval,
-        price: priceData.price || null,
-        values: timeSeriesData.values || [],
-        meta: timeSeriesData.meta || null
-      })
+        price,
+        telegram,
+      }),
     };
   } catch (err) {
+    console.error(err);
     return {
       statusCode: 500,
       headers,
-      body: JSON.stringify({ error: "Server request failed", details: err.message })
+      body: JSON.stringify({ error: "Request failed" }),
     };
   }
 };
