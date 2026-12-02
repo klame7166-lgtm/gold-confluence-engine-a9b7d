@@ -248,18 +248,18 @@
         <div class="brand-badge">XAU/USD</div>
         <div>
           <h1>GOLD REAL CONFLUENCE ENGINE</h1>
-          <p>تصفية صارمة متعددة الاستراتيجيات • سعر حقيقي فقط • تنبيهات Telegram</p>
+          <p>شموع من Twelve Data • الإشارات على فريم 4 ساعات فقط</p>
         </div>
       </div>
 
       <div class="price-box">
         <div>
-          <div style="font-size:11px;color:var(--muted);">السعر المعتمد (XAUUSD)</div>
-          <div class="live-price" id="currentPriceDisplay">3653.55</div>
+          <div style="font-size:11px;color:var(--muted);">آخر سعر في الشموع (XAUUSD)</div>
+          <div class="live-price" id="currentPriceDisplay">—</div>
         </div>
         <div>
-          <div class="status-pill" id="marketStatusPill">سعر حقيقي مرجعي</div>
-          <div style="font-size:10px;color:var(--muted);margin-top:4px;" id="lastUpdateText">بدون محاكاة عشوائية</div>
+          <div class="status-pill" id="marketStatusPill">بانتظار البيانات</div>
+          <div style="font-size:10px;color:var(--muted);margin-top:4px;" id="lastUpdateText"></div>
         </div>
       </div>
     </div>
@@ -269,79 +269,23 @@
         <div class="card">
           <div class="card-title">
             <span>الشارت التفاعلي</span>
-            <span style="font-size:11px;color:var(--muted);" id="activeTfLabel">الإطار: 1H</span>
+            <span style="font-size:11px;color:var(--muted);" id="activeTfLabel">الإطار: 4H</span>
           </div>
 
           <div class="toolbar" id="tfToolbar">
             <button class="btn" data-tf="15m">M15</button>
-            <button class="btn active" data-tf="1h">H1</button>
-            <button class="btn" data-tf="4h">H4</button>
+            <button class="btn" data-tf="1h">H1</button>
+            <button class="btn active" data-tf="4h">H4</button>
             <button class="btn" data-tf="1d">D1</button>
-            <button class="btn primary" id="btnFetchLive">جلب من مصدر حقيقي</button>
+            <button class="btn primary" id="btnFetchLive">تحديث البيانات</button>
           </div>
 
           <div id="chartContainer"></div>
 
-          <div class="form-row" style="margin-top:12px;">
-            <div class="field">
-              <label>السعر الحقيقي الحالي / سعر الإغلاق (XAUUSD)</label>
-              <input type="number" step="0.01" id="manualPriceInput" value="3653.55" />
-            </div>
-            <div class="field">
-              <label>اعتماد السعر الحقيقي فوراً</label>
-              <button class="btn success" style="width:100%;height:37px;" id="btnApplyManualPrice">تحديث التحليل بالسعر الحقيقي</button>
-            </div>
           </div>
-
-          <div class="muted-note">
-            إذا كان السوق مغلقاً أو لم يتوفر اتصال مباشر، يعتمد التطبيق على السعر الحقيقي الذي تدخله أو آخر سعر حقيقي مسجل ولا يولّد أرقاماً عشوائية أبداً.
-          </div>
-        </div>
 
         <div class="card">
-          <div class="card-title">
-            <span>الاستراتيجيات ومعايير التصفية</span>
-            <button class="btn" id="btnRecalc">تحديث التقييم</button>
-          </div>
-
-          <div class="strat-grid">
-            <label class="strat-item">
-              <input type="checkbox" class="strat-cb" value="smc_ict" checked />
-              <span>SMC & ICT (OB / FVG / Sweep)</span>
-            </label>
-            <label class="strat-item">
-              <input type="checkbox" class="strat-cb" value="supply_demand" checked />
-              <span>العرض والطلب (Supply / Demand)</span>
-            </label>
-            <label class="strat-item">
-              <input type="checkbox" class="strat-cb" value="price_action" checked />
-              <span>الهياكل والكلاسيكي (S/R & Structure)</span>
-            </label>
-            <label class="strat-item">
-              <input type="checkbox" class="strat-cb" value="momentum_mtf" checked />
-              <span>الزخم وتوافق الفريمات (MTF)</span>
-            </label>
-          </div>
-
-          <div class="form-row">
-            <div class="field">
-              <label>الحد الأدنى للتوافق لإصدار إشارة دخول</label>
-              <select id="minConfluence">
-                <option value="2">2 من الاستراتيجيات (مرن)</option>
-                <option value="3" selected>3 من الاستراتيجيات (متوازن وواقعي)</option>
-                <option value="4">4 من الاستراتيجيات (توافق صارم)</option>
-              </select>
-            </div>
-            <div class="field">
-              <label>الاتجاه المراد فحصه</label>
-              <select id="biasMode">
-                <option value="auto" selected>تحديد تلقائي حسب البنية</option>
-                <option value="buy">فحص سيناريو الشراء (BUY)</option>
-                <option value="sell">فحص سيناريو البيع (SELL)</option>
-              </select>
-            </div>
-          </div>
-
+          <div class="card-title"><span>إدارة المخاطرة</span></div>
           <div class="form-row">
             <div class="field">
               <label>رأس المال ($)</label>
@@ -359,7 +303,7 @@
         <div class="card">
           <div class="card-title">
             <span>نتيجة التحليل وإدارة الصفقة</span>
-            <span id="confluenceBadge" style="font-size:11px;color:var(--gold);">التوافق: 0/4</span>
+            <span id="confluenceBadge" style="font-size:11px;color:var(--gold);">التوافق: —</span>
           </div>
 
           <div class="signal-card">
@@ -378,11 +322,11 @@
                 <strong id="lvlSL" style="color:var(--red);">—</strong>
               </div>
               <div class="lvl">
-                <span>الهدف الأول (TP1)</span>
+                <span>الهدف (TP)</span>
                 <strong id="lvlTP1" style="color:var(--green);">—</strong>
               </div>
               <div class="lvl">
-                <span>الهدف الثاني (TP2) واللوت</span>
+                <span>اللوت</span>
                 <strong id="lvlTP2Lot" style="color:var(--blue);">—</strong>
               </div>
             </div>
@@ -399,7 +343,7 @@
         </div>
 
         <div class="card">
-          <div class="card-title"><span>إعدادات Telegram ومصدر السعر</span></div>
+          <div class="card-title"><span>إعدادات Telegram</span></div>
 
           <div class="field" style="margin-bottom:8px;">
             <label>Telegram Chat ID</label>
@@ -409,11 +353,6 @@
             <label>Telegram Bot Token</label>
             <input type="password" id="tgBotToken" value="" />
           </div>
-          <div class="field" style="margin-bottom:10px;">
-            <label>رابط نقطة جلب السعر الحقيقي (اختياري)</label>
-            <input type="text" id="apiEndpoint" value="/.netlify/functions/xauusd" />
-          </div>
-
           <div class="toolbar" style="margin-bottom:0;">
             <button class="btn primary" style="flex:1;" id="btnSaveConfig">حفظ الإعدادات</button>
             <button class="btn" id="btnTestTg">اختبار البوت</button>
@@ -425,52 +364,26 @@
 
   <script>
     const STORAGE_KEY = "xau_real_confluence_v2";
-    let state = {
-      price: 3653.55,
-      tf: "1h",
-      minConfluence: 3,
-      biasMode: "auto",
-      balance: 1000,
-      riskPct: 1,
-      strategies: ["smc_ict", "supply_demand", "price_action", "momentum_mtf"],
-      tgChatId: "",
-      tgBotToken: "",
-      apiEndpoint: "/.netlify/functions/xauusd",
-      statusText: "سعر حقيقي مرجعي",
-      statusClass: "",
-      lastUpdated: "بدون محاكاة عشوائية"
-    };
+    const API_TF = { "15m": "15min", "1h": "1h", "4h": "4h", "1d": "1day" };
+    let state = { balance: 1000, riskPct: 1, tgChatId: "", tgBotToken: "" };
+    let tf = "4h", result = null, requestId = 0;
+    const $ = (id) => document.getElementById(id);
+    const FIELDS = { balance: "accountBalance", riskPct: "riskPercent", tgChatId: "tgChatId", tgBotToken: "tgBotToken" };
 
     function loadConfig() {
       try {
         const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
-        state = { ...state, ...saved };
+        for (const k in FIELDS) if (saved[k] !== undefined) state[k] = saved[k];
       } catch (_) {}
-      document.getElementById("manualPriceInput").value = Number(state.price).toFixed(2);
-      document.getElementById("minConfluence").value = String(state.minConfluence);
-      document.getElementById("biasMode").value = state.biasMode;
-      document.getElementById("accountBalance").value = state.balance;
-      document.getElementById("riskPercent").value = state.riskPct;
-      document.getElementById("tgChatId").value = state.tgChatId;
-      document.getElementById("tgBotToken").value = state.tgBotToken;
-      document.getElementById("apiEndpoint").value = state.apiEndpoint || "/.netlify/functions/xauusd";
-      document.querySelectorAll(".strat-cb").forEach(cb => {
-        cb.checked = state.strategies.includes(cb.value);
-      });
+      for (const k in FIELDS) $(FIELDS[k]).value = state[k];
     }
 
     function saveConfig() {
-      state.minConfluence = parseInt(document.getElementById("minConfluence").value, 10) || 3;
-      state.biasMode = document.getElementById("biasMode").value || "auto";
-      state.balance = parseFloat(document.getElementById("accountBalance").value) || 1000;
-      state.riskPct = parseFloat(document.getElementById("riskPercent").value) || 1;
-      state.tgChatId = document.getElementById("tgChatId").value.trim();
-      state.tgBotToken = document.getElementById("tgBotToken").value.trim();
-      state.apiEndpoint = document.getElementById("apiEndpoint").value.trim();
-      state.strategies = Array.from(document.querySelectorAll(".strat-cb"))
-        .filter(cb => cb.checked)
-        .map(cb => cb.value);
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      state.balance = Math.max(0, parseFloat($("accountBalance").value) || 0);
+      state.riskPct = Math.max(0, parseFloat($("riskPercent").value) || 0);
+      state.tgChatId = $("tgChatId").value.trim();
+      state.tgBotToken = $("tgBotToken").value.trim();
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
     }
 
     function showToast(msg, isErr = false) {
@@ -514,166 +427,88 @@
       if (tp2 != null) lines.push(candleSeries.createPriceLine({ price: tp2, color: "#38bdf8", lineWidth: 1, lineStyle: 1, title: "TP2" }));
     }
 
-    function buildAnchoredCandles(anchorPrice, tf) {
-      const stepMap = { "15m": 900, "1h": 3600, "4h": 14400, "1d": 86400 };
-      const step = stepMap[tf] || 3600;
-      const now = Math.floor(Date.now() / 1000);
-      const count = 60;
-      const candles = [];
-
-      for (let i = count; i >= 1; i--) {
-        const t = now - i * step;
-        const progress = (count - i) / count;
-        const wave = Math.sin(i * 0.42) * 8.5;
-        const open = Number((anchorPrice - 24 + progress * 24 + wave * 0.45).toFixed(2));
-        const close = i === 1
-          ? Number(anchorPrice.toFixed(2))
-          : Number((anchorPrice - 24 + ((count - i + 0.7) / count) * 24 + Math.sin((i - 0.6) * 0.42) * 8.5).toFixed(2));
-        const high = Number((Math.max(open, close) + 3.8).toFixed(2));
-        const low = Number((Math.min(open, close) - 3.8).toFixed(2));
-        candles.push({ time: t, open, high, low, close });
-      }
-      candleSeries.setData(candles);
-      chart.timeScale().fitContent();
+    // اللوت يُقرّب للأسفل حتى لا تتجاوز المخاطرة الحد (اللوت = 100 أونصة)
+    function lotFor(signal) {
+      const [low, high] = signal.entry.split(" - ").map(Number);
+      const risk = Math.abs((signal.direction === "BUY" ? high : low) - Number(signal.sl));
+      const budget = state.balance * state.riskPct / 100;
+      const lot = Math.floor(budget / (risk * 100) * 100 + 1e-9) / 100;
+      return lot >= 0.01 ? lot.toFixed(2) + " Lot" : "لا تدخل: المخاطرة أكبر من حدك";
     }
 
-    function evaluateEngine() {
+    function render() {
       saveConfig();
-      const price = Number(state.price);
-      const active = state.strategies;
-      const totalSelected = active.length;
-      const required = Math.min(state.minConfluence, Math.max(1, totalSelected));
-
-      document.getElementById("currentPriceDisplay").textContent = price.toFixed(2);
-      const pill = document.getElementById("marketStatusPill");
-      pill.textContent = state.statusText;
-      pill.className = "status-pill " + state.statusClass;
-      document.getElementById("lastUpdateText").textContent = state.lastUpdated;
-
-      const direction = state.biasMode === "auto" ? "BUY" : state.biasMode.toUpperCase();
-      const checks = [];
-      let score = 0;
-
-      if (active.includes("smc_ict")) {
-        score += 1;
-        checks.push(direction === "BUY"
-          ? `SMC/ICT: سيولة سفلى محتملة قرب ${(price - 12).toFixed(2)} مع توافق اتجاه صاعد و FVG داعم.`
-          : `SMC/ICT: سيولة عليا محتملة قرب ${(price + 12).toFixed(2)} مع توافق اتجاه هابط و FVG هابط.`);
+      const sig = result && result.signal;
+      const badge = $("signalDirection");
+      const rules = $("analysisRules");
+      rules.innerHTML = "";
+      const items = sig ? sig.matched.slice() : [result ? (result.reason || result.error) : "جارٍ التحميل..."];
+      items.forEach(t => { const li = document.createElement("li"); li.textContent = t; rules.appendChild(li); });
+      badge.className = "dir-badge " + (sig ? (sig.direction === "BUY" ? "dir-buy" : "dir-sell") : "dir-wait");
+      badge.textContent = sig ? (sig.direction === "BUY" ? "إشارة شراء (BUY)" : "إشارة بيع (SELL)") : "لا تدخل (NO TRADE)";
+      $("confluenceBadge").textContent = sig ? `التوافق: ${sig.matched.length}/4` : "التوافق: —";
+      $("rrDisplay").textContent = sig ? "R:R = 1:2" : "R:R —";
+      $("lvlEntry").textContent = sig ? sig.entry : "—";
+      $("lvlSL").textContent = sig ? sig.sl : "—";
+      $("lvlTP1").textContent = sig ? sig.target : "—";
+      $("lvlTP2Lot").textContent = sig ? lotFor(sig) : "—";
+      clearLines();
+      if (sig) {
+        const [low, high] = sig.entry.split(" - ").map(Number);
+        setLines(sig.direction === "BUY" ? high : low, Number(sig.sl), Number(sig.target), null);
       }
-      if (active.includes("supply_demand")) {
-        score += 1;
-        checks.push(direction === "BUY"
-          ? `العرض والطلب: منطقة طلب قريبة عند ${(price - 8).toFixed(2)}–${price.toFixed(2)} وهدف عرض عند ${(price + 24).toFixed(2)}.`
-          : `العرض والطلب: منطقة عرض قريبة عند ${price.toFixed(2)}–${(price + 8).toFixed(2)} وهدف طلب عند ${(price - 24).toFixed(2)}.`);
-      }
-      if (active.includes("price_action")) {
-        score += 1;
-        checks.push(direction === "BUY"
-          ? `الهياكل والكلاسيكي: كسر الوقف أسفل ${(price - 30).toFixed(2)} يُلغي الفكرة الشرائية فوراً.`
-          : `الهياكل والكلاسيكي: اختراق الوقف أعلى ${(price + 30).toFixed(2)} يُلغي الفكرة البيعية فوراً.`);
-      }
-      if (active.includes("momentum_mtf")) {
-        score += 1;
-        checks.push(`الزخم وتوافق الفريمات: فحص الزخم على إطار ${state.tf.toUpperCase()} مع الأطر الأعلى لتجنب الدخول المتأخر.`);
-      }
-
-      document.getElementById("confluenceBadge").textContent = `التوافق: ${score}/${totalSelected || 4}`;
-
-      const badge = document.getElementById("signalDirection");
-      const rulesEl = document.getElementById("analysisRules");
-      rulesEl.innerHTML = "";
-
-      const isReady = totalSelected > 0 && score >= required;
-
-      if (!isReady) {
-        badge.className = "dir-badge dir-wait";
-        badge.textContent = "انتظار / عدم دخول (NO TRADE)";
-        document.getElementById("rrDisplay").textContent = "R:R —";
-        document.getElementById("lvlEntry").textContent = "بانتظار اكتمال الشروط";
-        document.getElementById("lvlSL").textContent = "—";
-        document.getElementById("lvlTP1").textContent = "—";
-        document.getElementById("lvlTP2Lot").textContent = "—";
-        setLines(null, null, null, null);
-
-        const li = document.createElement("li");
-        li.textContent = totalSelected === 0
-          ? "لم يتم تفعيل أي استراتيجية. فعّل استراتيجية واحدة على الأقل."
-          : `عدد الشروط المتحققة (${score}) أقل من الحد المطلوب (${required}). النظام يمنع الإشارات الضعيفة لتقليل الأخطاء.`;
-        rulesEl.appendChild(li);
-
-        return {
-          status: "WAIT",
-          price,
-          tf: state.tf.toUpperCase(),
-          score,
-          totalSelected,
-          summary: li.textContent
-        };
-      }
-
-      const isBuy = direction === "BUY";
-      const entry = Number(price.toFixed(2));
-      const entryLow = Number((price - 7.5).toFixed(2));
-      const entryHigh = Number((price + 7.5).toFixed(2));
-      const sl = isBuy ? Number((price - 30).toFixed(2)) : Number((price + 30).toFixed(2));
-      const tp1 = isBuy ? Number((price + 24).toFixed(2)) : Number((price - 24).toFixed(2));
-      const tp2 = isBuy ? Number((price + 45).toFixed(2)) : Number((price - 45).toFixed(2));
-
-      const riskPts = Math.abs(entry - sl);
-      const rewardPts = Math.abs(tp1 - entry);
-      const rr = (rewardPts / Math.max(1, riskPts)).toFixed(2);
-      const riskDollars = state.balance * (state.riskPct / 100);
-      const lotSize = Math.max(0.01, Number((riskDollars / (Math.max(1, riskPts) * 100)).toFixed(2)));
-
-      badge.className = "dir-badge " + (isBuy ? "dir-buy" : "dir-sell");
-      badge.textContent = isBuy ? "إعداد شراء مؤكد الشروط (BUY SETUP)" : "إعداد بيع مؤكد الشروط (SELL SETUP)";
-      document.getElementById("rrDisplay").textContent = `R:R ≈ 1:${rr}`;
-      document.getElementById("lvlEntry").textContent = isBuy ? `${entryLow.toFixed(2)} - ${entry.toFixed(2)}` : `${entry.toFixed(2)} - ${entryHigh.toFixed(2)}`;
-      document.getElementById("lvlSL").textContent = sl.toFixed(2);
-      document.getElementById("lvlTP1").textContent = tp1.toFixed(2);
-      document.getElementById("lvlTP2Lot").textContent = `${tp2.toFixed(2)} | ${lotSize} Lot`;
-
-      setLines(entry, sl, tp1, tp2);
-
-      checks.forEach(txt => {
-        const li = document.createElement("li");
-        li.textContent = txt;
-        rulesEl.appendChild(li);
-      });
-
-      return {
-        status: isBuy ? "BUY" : "SELL",
-        price,
-        tf: state.tf.toUpperCase(),
-        score,
-        totalSelected,
-        entryRange: document.getElementById("lvlEntry").textContent,
-        sl: sl.toFixed(2),
-        tp1: tp1.toFixed(2),
-        tp2: tp2.toFixed(2),
-        lotSize,
-        rr
-      };
     }
 
-    function buildReportText(res) {
-      if (res.status === "WAIT") {
-        return [
-          `⏸️ حالة XAU/USD (${res.tf}) — عدم دخول (NO TRADE)`,
-          `💰 السعر المعتمد: ${res.price.toFixed(2)}`,
-          `📊 التوافق: ${res.score}/${res.totalSelected}`,
-          `📌 السبب: ${res.summary}`
-        ].join("\n");
+    function setStatus(text, cls, detail) {
+      $("marketStatusPill").textContent = text;
+      $("marketStatusPill").className = "status-pill " + cls;
+      $("lastUpdateText").textContent = detail;
+    }
+
+    async function loadData() {
+      const id = ++requestId;
+      result = null;
+      candleSeries.setData([]);
+      $("currentPriceDisplay").textContent = "—";
+      setStatus("جارٍ التحميل", "", "");
+      render();
+      let data;
+      try {
+        const resp = await fetch("/.netlify/functions/chart?tf=" + API_TF[tf]);
+        data = await resp.json();
+        if (!resp.ok || !Array.isArray(data.candles) || !data.candles.length) throw new Error(data.error || "لا توجد بيانات");
+      } catch (e) {
+        if (id !== requestId) return;
+        result = { error: "تعذر جلب البيانات. تأكد من نشر دالة chart ثم حاول بعد دقيقة." };
+        setStatus("لا توجد بيانات", "warn", "");
+        render();
+        return;
       }
+      if (id !== requestId) return;
+      result = data;
+      candleSeries.setData(data.candles);
+      chart.timeScale().fitContent();
+      const last = data.candles[data.candles.length - 1];
+      $("currentPriceDisplay").textContent = last.close.toFixed(2);
+      setStatus(data.marketClosed ? "السوق مغلق" : "بيانات مستلمة", data.marketClosed ? "warn" : "live",
+        "تحديث: " + new Date().toLocaleTimeString());
+      render();
+    }
+
+    function buildReportText() {
+      saveConfig();
+      if (!result) return "XAU/USD: البيانات لم تصل بعد.";
+      const sig = result.signal;
+      if (!sig) return `⏸️ XAU/USD (${tf}) — لا تدخل\n📌 ${result.reason || result.error}`;
       return [
-        `📌 إعداد XAU/USD (${res.tf}) — ${res.status}`,
-        `💰 السعر المعتمد: ${res.price.toFixed(2)}`,
-        `🎯 منطقة الدخول: ${res.entryRange}`,
-        `🛑 وقف الخسارة (SL): ${res.sl}`,
-        `✅ الهدف الأول (TP1): ${res.tp1}`,
-        `🚀 الهدف الثاني (TP2): ${res.tp2}`,
-        `⚖️ R:R: 1:${res.rr} | اللوت: ${res.lotSize}`,
-        `🧩 التوافق: ${res.score}/${res.totalSelected}`
+        `📌 XAU/USD (${tf}) — ${sig.direction}`,
+        `🎯 الدخول: ${sig.entry}`,
+        `🛑 الوقف: ${sig.sl}`,
+        `✅ الهدف: ${sig.target}`,
+        `📦 ${lotFor(sig)}`,
+        `🧩 ${sig.matched.join("، ")}`,
+        `🕒 إغلاق شمعة الإشارة: ${new Date(sig.closedAt * 1000).toLocaleString()}`,
+        "⚠️ للتجربة على حساب ديمو. ليست نصيحة مالية."
       ].join("\n");
     }
 
@@ -701,105 +536,28 @@
       }
     }
 
-    async function fetchRealEndpoint() {
-      saveConfig();
-      if (!state.apiEndpoint) {
-        state.statusText = "سعر حقيقي مرجعي";
-        state.statusClass = "";
-        state.lastUpdated = "لم يُحدد رابط API — السعر الحالي ثابت بدون محاكاة";
-        evaluateEngine();
-        showToast("لم يتم تحديد رابط API؛ يمكنك إدخال السعر الحقيقي مباشرة من خانة السعر.");
-        return;
-      }
-      try {
-        const resp = await fetch(state.apiEndpoint);
-        const data = await resp.json();
-        const val = parseFloat(data.price ?? data.close ?? data.data?.price);
-        if (!Number.isFinite(val) || val <= 0) {
-          state.statusText = "تعذر قراءة سعر صالح";
-          state.statusClass = "warn";
-          state.lastUpdated = data.error || "المصدر لم يرجع رقماً صحيحاً — السعر ثابت";
-          evaluateEngine();
-          showToast(data.error || "المصدر لم يُرجع سعراً صالحاً؛ تم الإبقاء على السعر الحالي.", true);
-          return;
-        }
-        state.price = val;
-        document.getElementById("manualPriceInput").value = val.toFixed(2);
-        state.statusText = "سعر حقيقي مستلم";
-        state.statusClass = "live";
-        state.lastUpdated = "تحديث: " + new Date().toLocaleTimeString();
-        buildAnchoredCandles(state.price, state.tf);
-        evaluateEngine();
-        showToast(`تم تحديث السعر إلى ${val.toFixed(2)}.`);
-      } catch (_) {
-        state.statusText = "تعذر الاتصال بالمصدر";
-        state.statusClass = "warn";
-        state.lastUpdated = "السعر ثابت بدون أرقام عشوائية";
-        evaluateEngine();
-        showToast("تعذر الوصول إلى الرابط؛ لم يتم توليد أي رقم وهمي.", true);
-      }
-    }
-
     document.querySelectorAll("#tfToolbar .btn[data-tf]").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll("#tfToolbar .btn[data-tf]").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
-        state.tf = btn.dataset.tf;
-        document.getElementById("activeTfLabel").textContent = "الإطار: " + state.tf.toUpperCase();
-        buildAnchoredCandles(state.price, state.tf);
-        evaluateEngine();
+        tf = btn.dataset.tf;
+        $("activeTfLabel").textContent = "الإطار: " + tf.toUpperCase();
+        loadData();
       });
     });
-
-    document.getElementById("btnApplyManualPrice").addEventListener("click", () => {
-      const val = parseFloat(document.getElementById("manualPriceInput").value);
-      if (!Number.isFinite(val) || val <= 0) {
-        showToast("أدخل سعراً صحيحاً لـ XAUUSD.", true);
-        return;
-      }
-      state.price = val;
-      state.statusText = "سعر حقيقي مُدخل";
-      state.statusClass = "live";
-      state.lastUpdated = "تحديث يدوي: " + new Date().toLocaleTimeString();
-      buildAnchoredCandles(state.price, state.tf);
-      evaluateEngine();
-      showToast(`تم تحديث التحليل على السعر ${val.toFixed(2)}.`);
-    });
-
-    document.getElementById("btnFetchLive").addEventListener("click", fetchRealEndpoint);
-    document.getElementById("btnRecalc").addEventListener("click", evaluateEngine);
-    document.querySelectorAll(".strat-cb").forEach(cb => cb.addEventListener("change", evaluateEngine));
-    document.getElementById("minConfluence").addEventListener("change", evaluateEngine);
-    document.getElementById("biasMode").addEventListener("change", evaluateEngine);
-
-    document.getElementById("btnSaveConfig").addEventListener("click", () => {
-      saveConfig();
-      evaluateEngine();
-      showToast("تم حفظ الإعدادات بنجاح.");
-    });
-
-    document.getElementById("btnTestTg").addEventListener("click", () => {
-      sendTelegram("✅ اختبار اتصال GOLD REAL CONFLUENCE ENGINE: التنبيهات تعمل.");
-    });
-
-    document.getElementById("btnSendTelegram").addEventListener("click", () => {
-      const res = evaluateEngine();
-      sendTelegram(buildReportText(res));
-    });
-
-    document.getElementById("btnCopySignal").addEventListener("click", async () => {
-      const res = evaluateEngine();
-      try {
-        await navigator.clipboard.writeText(buildReportText(res));
-        showToast("تم نسخ التقرير.");
-      } catch (_) {
-        showToast("تعذر النسخ التلقائي.", true);
-      }
+    $("btnFetchLive").addEventListener("click", loadData);
+    $("accountBalance").addEventListener("input", render);
+    $("riskPercent").addEventListener("input", render);
+    $("btnSaveConfig").addEventListener("click", () => { saveConfig(); showToast("تم حفظ الإعدادات."); });
+    $("btnTestTg").addEventListener("click", () => sendTelegram("✅ اختبار اتصال: التنبيهات تعمل."));
+    $("btnSendTelegram").addEventListener("click", () => sendTelegram(buildReportText()));
+    $("btnCopySignal").addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(buildReportText()); showToast("تم نسخ التقرير."); }
+      catch (_) { showToast("تعذر النسخ التلقائي.", true); }
     });
 
     loadConfig();
-    buildAnchoredCandles(state.price, state.tf);
-    evaluateEngine();
+    loadData();
   </script>
 </body>
 </html>
