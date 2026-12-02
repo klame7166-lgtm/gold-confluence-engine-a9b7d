@@ -529,6 +529,7 @@
         const data = await resp.json();
         if (data.ok) {
           showToast("تم إرسال التقرير إلى Telegram بنجاح.");
+          return true;
         } else {
           showToast("فشل إرسال Telegram: " + (data.description || "تحقق من البيانات"), true);
         }
@@ -559,7 +560,7 @@
 
     // تحديث تلقائي بعد 10 ثوانٍ من إغلاق كل شمعة 5 دقائق
     function scheduleRefresh() {
-      setTimeout(() => { if (!document.hidden) loadData(); scheduleRefresh(); },
+      setTimeout(() => { loadData(); scheduleRefresh(); },
         300000 - (Date.now() % 300000) + 10000);
     }
 
@@ -676,6 +677,31 @@
     originalRender();
   };
   if (result) window.render();
+})();
+</script>
+<script>
+// إرسال تلقائي لكل إشارة دخول جديدة، مرة واحدة فقط
+(function () {
+  const KEY = "xau_last_alert";
+  let last = "", busy = false;
+  try { last = localStorage.getItem(KEY) || ""; } catch (_) {}
+  const baseRender = window.render;
+  window.render = function () {
+    baseRender();
+    const s = result && result.signal;
+    if (!s || busy || !state.tgChatId || !state.tgBotToken) return;
+    const step = { "5m": 300, "15m": 900, "1h": 3600, "4h": 14400, "1d": 86400 }[tf];
+    if (Date.now() / 1000 - s.closedAt > step) return; // إشارة قديمة
+    const key = tf + "|" + s.closedAt + "|" + s.direction;
+    if (key === last) return;
+    busy = true;
+    sendTelegram("🔔 إشارة دخول الآن\n" + buildReportText()).then(ok => {
+      busy = false;
+      if (!ok) return;
+      last = key;
+      try { localStorage.setItem(KEY, key); } catch (_) {}
+    });
+  };
 })();
 </script>
 </body>
